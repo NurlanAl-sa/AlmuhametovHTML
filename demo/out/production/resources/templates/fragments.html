@@ -1,0 +1,6 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><body><header th:fragment="header">
+<nav class="nav"><a class="brand" href="/">FIGURESTORE</a><a href="/catalog">Каталог</a><a href="/my-orders">Мои заказы</a>
+<a th:if="${session.role == 'ADMIN'}" href="/admin">Администрирование</a><span class="spacer"></span>
+<span th:if="${session.fullname != null}" th:text="${session.fullname}"></span>
+<a th:if="${session.customerId == null}" href="/login">Войти</a><a th:if="${session.customerId == null}" href="/register">Регистрация</a>
+<form th:if="${session.customerId != null}" action="/logout" method="post"><button class="linkbtn">Выйти</button></form></nav></header></body></html>

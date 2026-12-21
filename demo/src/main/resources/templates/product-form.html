@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="ru" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Товар</title><link rel="stylesheet" href="/style.css"></head><body>
+<div th:replace="~{fragments :: header}"></div><main class="form-wrap wide-form"><h1>Карточка фигурки</h1>
+<p class="error" th:if="${error}" th:text="${error}"></p>
+<form action="/admin/products/save" method="post" enctype="multipart/form-data" class="form">
+<input type="hidden" name="id" th:value="${product.id}">
+<label>Название<input name="title" th:value="${product.title}" required minlength="2"></label>
+<label>Категория<select name="categoryId" required><option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}" th:selected="${product.category != null and product.category.id == c.id}"></option></select></label>
+<label>Производитель<select name="manufacturerId" required><option th:each="m : ${manufacturers}" th:value="${m.id}" th:text="${m.name}" th:selected="${product.manufacturer != null and product.manufacturer.id == m.id}"></option></select></label>
+<label>Цена<input type="number" name="price" step="0.01" min="0.01" th:value="${product.price}" required></label>
+<label>Остаток<input type="number" name="stock" min="0" th:value="${product.stock}" required></label>
+<label>Высота (см)<input type="number" name="height" step="0.1" min="0.1" th:value="${product.height}" required></label>
+<label>Описание<textarea name="description" th:text="${product.description}"></textarea></label>
+<label>Фотография фигурки <span class="muted">(JPG, PNG, WEBP или GIF; до 10 МБ)</span><input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+<div class="current-image" th:if="${product.imagePath != null}"><span class="muted">Текущее изображение:</span><img th:src="${product.imagePath}" alt="Текущее изображение товара"></div>
+<button class="button">Сохранить</button></form></main></body></html>
